@@ -10,7 +10,7 @@
 ## Brand personality & voice
 
 - Established, premium consulting-agency tone — trustworthy and results-focused, not generic AI-startup.
-- Copy emphasizes business outcomes, partnership, transparency. No fabricated claims, reviews, ratings, pricing, or timelines — sample testimonials must be clearly labeled and replaced with only genuine, authorized reviews before publishing.
+- Copy emphasizes business outcomes, partnership, transparency. No fabricated claims, reviews, ratings, pricing, or timelines; sample testimonials must be clearly labeled and never presented as verified reviews.
 
 ## Visual design & UX direction
 
@@ -21,25 +21,25 @@
 - Four-step process timeline; expandable FAQ accordion; fully responsive, mobile-first; accessible nav; lead form with validation and spam protection.
 - Supplied brand image as background; asset paths base-path-aware for subfolder hosting.
 
-### Testimonial carousel (latest addition, after portfolio/demos, before final consultation CTA)
+### Testimonial carousel (after portfolio/demos, before final consultation CTA) — implemented
 
-- Header: overline "CLIENT TESTIMONIALS", headline "Trusted by Businesses. Built for Results." plus subheadline; below carousel: "Ready to transform your business?" + "Book Your Free Consultation" button wired to the existing consultation workflow.
-- Cards: gold five-star ratings, 25–50 word testimonial, full name, business + industry, service received, initials avatar or authentic image; rounded corners, subtle borders, soft shadows, generous spacing.
-- Carousel: horizontal right-to-left auto-scroll, seamless infinite loop, slow consistent speed, pause on hover, drag/touch swipe, subtle left/right arrows, fading edges, no page horizontal overflow, honors `prefers-reduced-motion` (disables auto-scroll).
-- Responsive: ~3 cards desktop, 2 tablet, 1 mobile.
-- Testimonials stored in a centralized data array (separate from the carousel component) for easy add/edit/remove; 10 placeholder entries covering: website development, customer experience, appointment scheduling, admin workload reduction, lead capture, personalized service, modernization, AI chatbot, system integration, ongoing support.
-- Sample entries must be visibly labeled as sample content and hidden/replaced on the published site; do not present as verified reviews or aggregate ratings. Open clarification to user: show labeled samples in preview vs. transparency message until real reviews arrive.
+- Header: overline "CLIENT TESTIMONIALS", headline "Trusted by Businesses. Built for Results." plus subheadline; below carousel: "Ready to transform your business?" + gold "Book Your Free Consultation" button scrolling to existing inquiry form.
+- Cards: gold five-star ratings, 25–50 word testimonial, full name, business + industry, service received, navy initials avatar; rounded corners, subtle borders, soft shadows.
+- Carousel: seamless right-to-left infinite auto-scroll, slow consistent speed, pause on hover, drag/touch swipe, subtle arrows, fading edges, no horizontal page overflow, auto-scroll disabled under `prefers-reduced-motion`.
+- Responsive: 3 cards desktop, 2 tablet, 1 mobile.
+- Centralized testimonials data array separate from carousel component; 10 sample entries covering: website development, customer experience, appointment scheduling, admin workload reduction, lead capture, personalized service, modernization, AI chatbot, system integration, ongoing support.
+- No-fabrication handling (decided): samples visible in Bolt preview with per-card "Sample content" badge plus note above carousel; published build auto-hides samples and shows a short transparency message until genuine authorized reviews are added (per-entry sample flag toggles them on).
+- Build, type check, lint pass; no other sections or consultation functionality touched.
 
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React, JSX, Tailwind, lucide-react icons; `@/` path alias per `.bolt/prompt`.
 - Consultation form wired to server-only intake path (edge function + database); only the server writes leads; form reports connection errors rather than simulating success. Supabase anon key may ship in bundle; service-role key never in frontend or repo.
-- Build is repo-name-independent (relative base) so one build works under any GitHub Pages path. Build, type check, lint pass.
+- Build is repo-name-independent (relative base) so one build works under any GitHub Pages path.
 - User cannot run terminal commands, so no `gh-pages` branch; source serving caused an earlier white screen.
 - Hosting: GitHub Pages via GitHub Actions workflow (build with `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` repo variables, Pages source = "GitHub Actions"). Chosen over Bolt hosting because Bolt links can be blocked on some Wi-Fi networks and user needs a reliably shareable URL + QR target.
 - Plan includes `robots.txt`, sitemap (with final URL), and Google Search Console submission; QR codes generated only after the permanent public URL is confirmed.
 - No fixed pricing/timelines anywhere; proposals are custom. Calendly, contact details, social links, legal pages remain configurable placeholders.
-- New testimonial section must not modify other sections or the existing consultation functionality.
 
 ## Open questions & assumptions
 
@@ -47,5 +47,4 @@
 - Real testimonials, photos/logos, review links pending; portfolio demo URLs unknown (buttons appear only when provided).
 - Calendly URL, contact info, social links, privacy/terms content not yet supplied; must be filled before sharing the live link with prospects.
 - CRM/webhook destination beyond current server intake unspecified; Voiceflow/Airtable integrations anticipated but unconnected.
-- Unresolved: whether sample testimonial cards should appear (labeled) in the Bolt preview or be replaced by the transparency message until genuine authorized reviews are provided.
 - Assumption: search indexing will lag behind the shareable link/QR availability.
