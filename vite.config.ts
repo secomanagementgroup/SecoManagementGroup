@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: mode === 'github-pages' ? '/seco-management-group/' : '/',
+  base: mode === 'github-pages' ? './' : '/',
   plugins: [react()],
   resolve: {
     alias: {
