@@ -20,18 +20,17 @@
 - Interactive elements: website/chatbot mockups in hero, chatbot demo (labeled as demo), portfolio previews (desktop + mobile) clearly distinguished from client work.
 - Four-step process timeline; expandable FAQ accordion; premium testimonial layout (cards hidden until real reviews exist — replaced by transparency statement).
 - Fully responsive, mobile-first; accessible navigation; lead form with validation and spam protection.
-- A supplied brand image is used as a background image; its asset path must be base-path-aware for subfolder hosting (e.g. GitHub Pages project URLs).
+- Supplied brand image used as background; asset path is base-path-aware for subfolder hosting (GitHub Pages project URLs).
 
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React, JSX, Tailwind, lucide-react icons; `@/` path alias per `.bolt/prompt`.
-- Consultation form wired to a server-only intake path (edge function + database) — browser/table access revoked so only the server can write leads; form reports connection errors rather than simulating success. Public keys may ship in the bundle; secret keys never appear in frontend or repo.
-- GitHub Pages publishing plan: `gh-pages` dev dependency, `predeploy`/`deploy` scripts (`gh-pages -d dist`), Vite `base` set to the repo subpath, Pages serving from the `gh-pages` branch. Supabase handles form submissions independently of static hosting.
-- Deployment status: setup not yet in the codebase — no `gh-pages` package, no deploy scripts, and the project is not yet connected to a Git repo via Bolt's GitHub integration. The `gh-pages` branch only appears on GitHub after the first successful `npm run deploy`.
-- Bolt hosting exists as an alternative publisher (avoids the GitHub Pages subpath issue) but GitHub Pages is preferred so the site is tied to the repo.
+- Consultation form wired to a server-only intake path (edge function + database) — browser/table access revoked so only the server can write leads; form reports connection errors rather than simulating success. Public keys may ship in the bundle; secret keys never appear in frontend or repo. Supabase handles form submissions independently of static hosting.
+- GitHub Pages publishing is now implemented: `gh-pages` dev dependency (duplicate entry cleaned up), `predeploy`/`deploy` scripts (`gh-pages -d dist`), and a production-only base mode — dev stays at root, deploy builds with the repository subpath so asset and image URLs are repo-prefixed.
+- Remaining deploy step: connect the project to GitHub, then run `npm run deploy` to create the `gh-pages` branch. Bolt hosting remains an alternative publisher (avoids subpath issue) but GitHub Pages is preferred so the site is tied to the repo.
 - No fixed pricing/timelines promised anywhere; proposals are custom.
 - Calendly, contact details, social links, legal pages left as configurable placeholders (no invented data).
-- Production build, type check, lint all pass.
+- Production build, type check, lint all pass after the Pages setup.
 
 ## Open questions & assumptions
 
@@ -40,4 +39,4 @@
 - Portfolio demo URLs unknown; "explore live demo" buttons appear only when URLs are provided.
 - CRM/webhook integration destination beyond the current server intake not yet specified.
 - Voiceflow/Airtable integrations anticipated but not yet connected.
-- Exact GitHub repo name / username (and whether a custom domain will be used) not yet confirmed — affects the Vite `base` value.
+- Repo name assumed `seco-management-group` (drives the Vite base path); confirm actual repo name/username and whether a custom domain will be used before first deploy.
