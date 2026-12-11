@@ -26,11 +26,11 @@
 
 - Framework: Vite + React, JSX, Tailwind, lucide-react icons; `@/` path alias per `.bolt/prompt`.
 - Consultation form wired to a server-only intake path (edge function + database) — browser/table access revoked so only the server can write leads; form reports connection errors rather than simulating success. Public keys may ship in the bundle; secret keys never appear in frontend or repo. Supabase handles form submissions independently of static hosting.
-- GitHub Pages publishing is now implemented: `gh-pages` dev dependency (duplicate entry cleaned up), `predeploy`/`deploy` scripts (`gh-pages -d dist`), and a production-only base mode — dev stays at root, deploy builds with the repository subpath so asset and image URLs are repo-prefixed.
-- Remaining deploy step: connect the project to GitHub, then run `npm run deploy` to create the `gh-pages` branch. Bolt hosting remains an alternative publisher (avoids subpath issue) but GitHub Pages is preferred so the site is tied to the repo.
+- GitHub Pages publishing implemented: `gh-pages` dev dependency, `predeploy`/`deploy` scripts (`gh-pages -d dist`).
+- Build made repo-name-independent: earlier build hardcoded `/seco-management-group/`, which caused white screens when the repo URL differed. Production build now uses a relative base, so one build works under any GitHub Pages repository path. Build, type check, and lint all pass.
+- Remaining deploy steps (user-side): connect project to GitHub via Bolt, run `npm run deploy` to create the `gh-pages` branch, then in GitHub Settings → Pages select `gh-pages` + `/ (root)`, and open the `https://USERNAME.github.io/REPO/` URL. Do not manually create an empty `gh-pages` branch; if the Pages dropdown doesn't appear, the repo isn't connected or deploy errored.
 - No fixed pricing/timelines promised anywhere; proposals are custom.
 - Calendly, contact details, social links, legal pages left as configurable placeholders (no invented data).
-- Production build, type check, lint all pass after the Pages setup.
 
 ## Open questions & assumptions
 
@@ -39,4 +39,4 @@
 - Portfolio demo URLs unknown; "explore live demo" buttons appear only when URLs are provided.
 - CRM/webhook integration destination beyond the current server intake not yet specified.
 - Voiceflow/Airtable integrations anticipated but not yet connected.
-- Repo name assumed `seco-management-group` (drives the Vite base path); confirm actual repo name/username and whether a custom domain will be used before first deploy.
+- Custom domain usage not yet decided; user to confirm repo/username and complete deploy steps.
