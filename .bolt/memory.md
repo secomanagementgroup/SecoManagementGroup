@@ -1,0 +1,37 @@
+# Project memory
+
+## Product intent & audience
+
+- Single-page marketing/landing site for Seco Management Group, a digital solutions agency (custom websites, AI chatbots, business automation, hosting) targeting small/medium businesses.
+- Goals: establish credibility, communicate measurable value, convert visitors into booked consultations.
+- Local SEO focus: Rancho Cucamonga, Inland Empire, Southern California; SEO + AEO (answer-engine optimization) with Organization/Service/FAQ structured data.
+
+## Brand personality & voice
+
+- Established, premium consulting-agency tone — trustworthy and results-focused, not a generic AI-startup vibe.
+- Copy emphasizes business outcomes, partnership ("long-term technology partner"), and transparency. No fabricated claims, reviews, pricing, or timelines.
+
+## Visual design & UX direction
+
+- Palette: midnight navy, charcoal, white, subtle muted gold accents. Modern professional typography; generous premium spacing.
+- Subtle animations/smooth scrolling only; avoid heavy gradients, robot imagery, gratuitous motion.
+- Sticky nav (Home, Services, Our Work, How It Works, Reviews, Contact) with prominent "Book a Free Consultation" CTA.
+- Interactive elements: website/chatbot mockups in hero, chatbot demo (labeled as demo), portfolio previews (desktop + mobile) clearly distinguished from client work.
+- Four-step process timeline; expandable FAQ accordion; premium testimonial layout (cards hidden until real reviews exist — replaced by transparency statement).
+- Fully responsive, mobile-first; accessible navigation; lead form with validation and spam protection.
+
+## Decisions, constraints & rationale
+
+- Framework: Vite + React, JSX, Tailwind, lucide-react icons; `@/` path alias per `.bolt/prompt`.
+- Consultation form wired to a server-only intake path (edge function + database) — browser/table access revoked so only the server can write leads; form reports connection errors rather than simulating success.
+- No fixed pricing/timelines promised anywhere; proposals are custom.
+- Calendly, contact details, social links, legal pages left as configurable placeholders (no invented data).
+- Production build, type check, lint all pass.
+
+## Open questions & assumptions
+
+- Real client testimonials, photos/logos, and review links pending — testimonial cards stay hidden until provided.
+- Calendly URL, contact info, social links, and privacy/terms content not yet supplied.
+- Portfolio demo URLs unknown; "explore live demo" buttons appear only when URLs are provided.
+- CRM/webhook integration destination beyond the current server intake not yet specified.
+- Voiceflow/Airtable integrations anticipated but not yet connected.

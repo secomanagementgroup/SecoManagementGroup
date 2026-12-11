@@ -1,0 +1,2 @@
+[functions.capture-consultation]
+verify_jwt = false
