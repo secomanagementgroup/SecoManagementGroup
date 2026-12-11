@@ -19,7 +19,6 @@ import {
   MessageCircle,
   Monitor,
   Phone,
-  Quote,
   Send,
   Settings2,
   ShieldCheck,
@@ -51,7 +50,7 @@ const navigation = [
   { label: 'Services', href: '#services' },
   { label: 'Our Work', href: '#work' },
   { label: 'How It Works', href: '#process' },
-  { label: 'Reviews', href: '#reviews' },
+  { label: 'Reviews', href: '#testimonials' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -370,8 +369,6 @@ function App() {
         <section id="process" className="process-section section-pad"><div className="container"><div className="section-heading centered"><div className="eyebrow"><span className="eyebrow-line" /> A clear path forward</div><h2>Simple in process. <em>Thoughtful in practice.</em></h2><p>From first conversation to continuous improvement, you always know what comes next.</p></div><div className="process-grid">{[{ n: '01', title: 'Discover', text: 'We learn about your business, customers, challenges, and goals.' }, { n: '02', title: 'Design', text: 'We develop a customized solution aligned with your brand and operations.' }, { n: '03', title: 'Build & Launch', text: 'We develop, test, and deploy your website and automation systems.' }, { n: '04', title: 'Support & Optimize', text: 'We provide optional ongoing management and improvements as your business evolves.' }].map((step, index) => <article className="process-step" key={step.n}><div className="process-number">{step.n}</div><div className="process-connector">{index < 3 && <ArrowRight size={16} />}</div><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></div></section>
 
         <section id="testimonials" className="testimonials-section section-pad"><div className="container"><div className="section-heading centered"><div className="eyebrow"><span className="eyebrow-line" /> Client testimonials</div><h2>Trusted by Businesses. <em>Built for Results.</em></h2><p>Discover how businesses are improving their digital presence, simplifying operations, and creating better customer experiences with Seco Management Group.</p></div>{import.meta.env.DEV && <p className="testimonials-dev-note">Preview only: the cards below are sample content. Only genuine, authorized reviews will appear here on the published site.</p>}<TestimonialCarousel /><div className="testimonial-cta"><h3>Ready to transform your business?</h3><button className="button button-gold" onClick={() => scrollTo('#contact')}>Book Your Free Consultation <ArrowRight size={16} /></button></div></div></section>
-
-        <section id="reviews" className="reviews-section section-pad"><div className="container"><div className="review-empty"><div className="quote-mark"><Quote size={28} /></div><div className="eyebrow"><span className="eyebrow-line" /> Built on trust</div><h2>Focused on results. <em>Honest about the work.</em></h2><p>We believe genuine feedback should come from genuine clients. As we grow, this is where verified customer experiences will live — clearly, thoughtfully, and without invented endorsements.</p><div className="trust-badges"><span><ShieldCheck size={16} /> Verified feedback only</span><span><HeartPulse size={16} /> Quality over volume</span><span><Sparkles size={16} /> Your success matters</span></div></div></div></section>
 
         <section className="faq-section section-pad"><div className="container faq-grid"><div className="faq-intro"><div className="eyebrow"><span className="eyebrow-line" /> Good questions</div><h2>Clarity before <em>commitment.</em></h2><p>Technology should make your business feel more confident, not more complicated.</p><button className="arrow-link" onClick={() => scrollTo('#contact')}>Ask us anything <span><ArrowRight size={16} /></span></button></div><div className="faq-list">{faqs.map((faq, index) => <div className={`faq-item ${openFaq === index ? 'open' : ''}`} key={faq.question}><button onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index}><span>{faq.question}</span><ChevronDown size={18} /></button><div className="faq-answer"><p>{faq.answer}</p></div></div>)}</div></div></section>
 

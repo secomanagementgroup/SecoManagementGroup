@@ -122,7 +122,7 @@ h1 em, h2 em { color: var(--gold-deep); font-style: normal; }
 .statement-section { padding: 115px 0; background: var(--cream); }
 .statement-grid { display: grid; grid-template-columns: .7fr 1fr; gap: 85px; }
 .section-kicker { color: var(--gold-deep); font: 700 10px/1 'Manrope', sans-serif; letter-spacing: .15em; text-transform: uppercase; }
-.statement-grid h2, .section-heading h2, .services-heading h2, .why-copy h2, .faq-intro h2, .contact-copy h2, .review-empty h2 { margin: 0 0 24px; font-size: clamp(34px, 4vw, 56px); line-height: 1.09; letter-spacing: -.06em; }
+.statement-grid h2, .section-heading h2, .services-heading h2, .why-copy h2, .faq-intro h2, .contact-copy h2 { margin: 0 0 24px; font-size: clamp(34px, 4vw, 56px); line-height: 1.09; letter-spacing: -.06em; }
 .statement-grid h2 { max-width: 650px; }
 .statement-grid p { max-width: 620px; color: #697174; font-size: 15px; line-height: 1.75; }
 .statement-grid .arrow-link { margin-top: 15px; }
@@ -248,16 +248,6 @@ h1 em, h2 em { color: var(--gold-deep); font-style: normal; }
 .process-connector { position: absolute; top: 25px; right: 12%; width: 66%; border-top: 1px dashed #cfc9bc; color: var(--gold-deep); text-align: right; }
 .process-step h3 { margin: 26px 0 11px; font-size: 19px; letter-spacing: -.04em; }
 .process-step p { max-width: 205px; margin: 0; color: #7b8383; font-size: 12px; line-height: 1.6; }
-
-.reviews-section { background: var(--cream); }
-.review-empty { max-width: 730px; margin: 0 auto; padding: 76px 60px; border: 1px solid #dcd8cc; background: rgba(255, 255, 255, .35); text-align: center; }
-.quote-mark { width: 53px; height: 53px; margin: 0 auto 24px; display: grid; place-items: center; border-radius: 50%; color: var(--gold-deep); background: var(--gold-pale); }
-.review-empty .eyebrow { justify-content: center; }
-.review-empty h2 { margin-top: 19px; }
-.review-empty p { max-width: 570px; margin-right: auto; margin-left: auto; color: #737d7e; font-size: 14px; line-height: 1.75; }
-.trust-badges { margin-top: 32px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-.trust-badges span { padding: 9px 11px; display: flex; align-items: center; gap: 6px; color: #697174; border: 1px solid #dad7cc; background: rgba(255, 255, 255, .5); font-size: 10px; }
-.trust-badges svg { color: var(--gold-deep); }
 
 .testimonials-section { background: var(--cream); overflow: hidden; }
 .testimonials-dev-note { margin: -30px 0 35px; color: #9a6b2f; font-size: 11px; text-align: center; }
@@ -420,7 +410,7 @@ h1 em, h2 em { color: var(--gold-deep); font-style: normal; }
   .credibility-strip > div span { font-size: 9px; }
   .statement-section { padding: 78px 0; }
   .statement-grid { grid-template-columns: 1fr; gap: 24px; }
-  .statement-grid h2, .section-heading h2, .services-heading h2, .why-copy h2, .faq-intro h2, .contact-copy h2, .review-empty h2 { font-size: 36px; }
+  .statement-grid h2, .section-heading h2, .services-heading h2, .why-copy h2, .faq-intro h2, .contact-copy h2 { font-size: 36px; }
   .pain-grid, .services-grid, .process-grid { grid-template-columns: 1fr; }
   .pain-card { min-height: 180px; }
   .services-heading { display: block; margin-bottom: 35px; }
@@ -450,7 +440,6 @@ h1 em, h2 em { color: var(--gold-deep); font-style: normal; }
   .process-step { padding-right: 0; }
   .process-connector { display: none; }
   .process-step:not(:last-child) { padding-bottom: 28px; border-bottom: 1px dashed #d1ccc0; }
-  .review-empty { padding: 45px 24px; }
   .faq-grid { gap: 30px; }
   .faq-item > button { min-height: 62px; font-size: 13px; }
   .contact-form-card { padding: 22px 18px; }
