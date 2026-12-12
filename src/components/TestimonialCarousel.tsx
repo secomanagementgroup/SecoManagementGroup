@@ -17,7 +17,6 @@ function wrapOffset(el: HTMLDivElement) {
 function TestimonialCard({ item }: { item: Testimonial }) {
   return (
     <article className="testimonial-card">
-      {isDev && item.isSample && <span className="sample-badge">Sample content</span>}
       <div className="testimonial-stars" aria-label="Five star rating">
         {Array.from({ length: 5 }, (_, index) => (
           <Star key={index} size={15} fill="currentColor" strokeWidth={1} />
@@ -28,7 +27,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
         <span className="testimonial-avatar" aria-hidden="true">{item.initials}</span>
         <div>
           <strong>{item.name}</strong>
-          <small>{item.business} · {item.industry}</small>
+          <small>{item.industry}</small>
         </div>
       </div>
       <span className="testimonial-service">{item.service}</span>
