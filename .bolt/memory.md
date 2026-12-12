@@ -10,7 +10,7 @@
 ## Brand personality & voice
 
 - Established, premium consulting-agency tone — trustworthy and results-focused, not generic AI-startup.
-- Copy emphasizes business outcomes, partnership, transparency. No fabricated claims, reviews, ratings, pricing, or timelines; sample testimonials must be clearly labeled and never presented as verified reviews.
+- Copy emphasizes business outcomes, partnership, transparency. No fabricated claims, reviews, ratings, pricing, or timelines; sample testimonials clearly labeled, never presented as verified reviews.
 
 ## Visual design & UX direction
 
@@ -23,42 +23,39 @@
 
 ### Testimonial carousel (after portfolio/demos, before final consultation CTA) — implemented
 
-- Header: overline "CLIENT TESTIMONIALS", headline "Trusted by Businesses. Built for Results." + subheadline; below carousel: "Ready to transform your business?" + gold "Book Your Free Consultation" button scrolling to existing inquiry form.
+- Header overline "CLIENT TESTIMONIALS", headline "Trusted by Businesses. Built for Results." + subheadline; below carousel: "Ready to transform your business?" + gold CTA button scrolling to inquiry form.
 - Cards: gold five-star ratings, 25–50 word testimonial, full name, business + industry, service received, navy initials avatar; rounded corners, subtle borders, soft shadows.
-- Carousel: infinite right-to-left auto-scroll, pause on hover, drag/touch swipe, subtle arrows, fading edges, no horizontal overflow, disabled under `prefers-reduced-motion`.
-- Responsive: 3 cards desktop, 2 tablet, 1 mobile.
-- Centralized testimonials data array; 10 sample entries covering website development, customer experience, appointment scheduling, admin workload reduction, lead capture, personalized service, modernization, AI chatbot, system integration, ongoing support.
-- No-fabrication handling: samples visible in Bolt preview with per-card "Sample content" badge; published build auto-hides samples and shows a transparency message until genuine authorized reviews are added (per-entry sample flag toggles them on).
-- Build, type check, lint pass; no other sections touched.
+- Carousel: infinite right-to-left auto-scroll, pause on hover, drag/touch swipe, arrows, fading edges, no horizontal overflow, disabled under `prefers-reduced-motion`. Responsive: 3/2/1 cards.
+- Centralized testimonials data array; 10 sample entries across service areas.
+- No-fabrication handling: samples visible in Bolt preview with per-card "Sample content" badge; published build auto-hides samples and shows a transparency message until genuine authorized reviews are added (per-entry sample flag).
 
 ### Mobile optimization — planned
 
-- Full mobile audit of all sections: spacing rhythm, hero mockup sizing, single-card testimonial swipe/arrows feel, form/button tap targets, footer stacking.
-- Verify no horizontal overflow at 320/375/414px; re-run build + lint.
+- Full mobile audit of all sections: spacing, hero mockup sizing, single-card swipe feel, tap targets, footer stacking; verify no horizontal overflow at 320/375/414px; re-run build + lint.
 
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React, JSX, Tailwind, lucide-react icons; `@/` path alias per `.bolt/prompt`.
-- Consultation form wired to server-only intake path (edge function + database); leads stored in a `consultation_leads` table; only the server writes leads; the browser cannot read leads back (no public "view inquiries" page — intentional privacy design).
-- Viewing leads: Supabase dashboard (Table Editor, `consultation_leads`, newest-first, exportable) or asking the assistant to query the table.
+- Consultation form wired to server-only intake path (edge function + database); leads stored in `consultation_leads`; only the server writes leads; browser cannot read leads back (no public "view inquiries" page — intentional privacy design).
+- Viewing leads: Supabase dashboard (Table Editor, newest-first, exportable) or asking the assistant to query.
 - Form reports connection errors rather than simulating success. Supabase anon key may ship in bundle; service-role key never in frontend or repo.
-- Build is repo-name-independent (relative base) so one build works under any GitHub Pages path.
+- Build is repo-name-independent (relative base) for GitHub Pages under any path.
 - User cannot run terminal commands; no `gh-pages` branch (source serving caused an earlier white screen).
-- Hosting: GitHub Pages via GitHub Actions workflow (build with `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` repo variables, Pages source = "GitHub Actions"). Chosen over Bolt hosting because Bolt links can be blocked on some Wi-Fi networks.
-- Plan includes `robots.txt`, sitemap (with final URL), and Google Search Console submission; QR codes only after permanent URL confirmed.
-- No fixed pricing/timelines anywhere; proposals are custom. Calendly, phone/social links, legal pages remain placeholders.
+- Hosting: GitHub Pages via GitHub Actions workflow (build with `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` repo variables; Pages source = "GitHub Actions"). Chosen over Bolt hosting because Bolt links can be blocked on some Wi-Fi.
+- Plan includes `robots.txt`, sitemap (with final URL), Google Search Console submission; QR codes only after permanent URL confirmed.
+- No fixed pricing/timelines; proposals are custom. Calendly, phone/social links, legal pages remain placeholders.
 
 ### Email notifications — in progress (user confirmed)
 
-- Notification destination confirmed: secomanagementgroup@gmail.com, single recipient for now; this Gmail is also the public contact email on the page (contact section + footer), replacing the prior placeholder.
-- Plan: extend server-side form handler to email lead details (name, business, email, phone, service, challenge, message) after each successful inquiry; sending stays server-side; email failure must never lose the saved lead (DB save first, email best-effort).
-- Provider: Resend free tier recommended as easiest/cheapest (no domain verification needed since recipient = sender Gmail; ~100 emails/day free allowance). Brevo noted as alternative. User confirmed they have no Resend account yet; needs to sign up free with the Gmail and supply an API key as a secret — awaiting key.
-- Fallback if user skips email: dashboard summaries instead of instant emails.
-- Pending verification: test submission reaches Gmail, form success message and DB save still work, build + lint pass.
+- Destination: secomanagementgroup@gmail.com, single recipient; this Gmail is also the public contact email on the page (contact section + footer), replacing the prior placeholder.
+- Plan: extend server-side form handler to email lead details (name, business, email, phone, service, challenge, message) after each successful inquiry; DB save first, email best-effort — email failure never loses a lead. Subject identifies sender at a glance (e.g. "New inquiry — Name, Business").
+- Provider: Resend free tier (~100 emails/day, no domain verification needed since recipient = sender Gmail). Brevo noted as alternative.
+- User supplied a Resend API key by pasting it in chat; it must be stored only as a server-side secret on the intake handler — never in frontend code, repo files, or memory. Spam protections (hidden field + server validation) also gate emails.
+- Pending: implement handler + Gmail swap, redeploy, verify test submission reaches Gmail, form success + DB save still work, build + lint pass.
+- Fallback if email skipped: dashboard summaries instead of instant emails.
 
 ## Open questions & assumptions
 
-- Awaiting: Resend signup/API key from user (no other recipients for now).
 - Awaiting: GitHub username/organization, repository URL/name, github.io vs. custom domain.
 - Real testimonials, photos/logos, review links pending; portfolio demo URLs unknown (buttons appear only when provided).
 - Calendly URL, phone number, social links, privacy/terms content not yet supplied; must be filled before sharing the live link with prospects.
