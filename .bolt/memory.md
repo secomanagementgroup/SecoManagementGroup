@@ -10,7 +10,7 @@
 ## Brand personality & voice
 
 - Established, premium consulting-agency tone — trustworthy, results-focused, not generic AI-startup.
-- Copy emphasizes outcomes, partnership, transparency. No fabricated claims/reviews; sample testimonials clearly labeled, never presented as verified.
+- Copy emphasizes outcomes, partnership, transparency. No fabricated claims/reviews; placeholder testimonials must be gated off the published site (see below).
 - Pricing shown as text on service cards; no invented contract terms or usage limits — notes read "AI usage allowances are specified in your quote."
 
 ## Visual design & UX direction
@@ -27,7 +27,8 @@
 - After portfolio/demos, before final CTA; gold CTA scrolls to inquiry form.
 - Cards: gold five-star ratings, 25–50 word testimonial, name, business + industry, service, navy initials avatar.
 - Infinite auto-scroll, pause on hover, drag/swipe, arrows, fading edges, disabled under `prefers-reduced-motion`; 3/2/1 responsive; centralized data array, 10 sample entries.
-- Per-card "Sample content" badge in Bolt preview; published build auto-hides samples and shows transparency message until genuine authorized reviews exist.
+- Privacy update (user request): per-card "Sample content" badges and preview note removed; names shortened to first name + last initial only (e.g., "Daniel R.") for anonymity.
+- Behavior: sample entries stay hidden on the published site via a per-entry genuine-review flag, showing the transparency message until the user manually replaces each card with a real review and flips the flag. Bolt preview shows the cards as they'll look.
 
 ### Mobile optimization — planned
 
@@ -61,7 +62,7 @@
 ## Open questions & assumptions
 
 - Awaiting: GitHub username/organization, repository URL/name, github.io vs. custom domain.
-- Real testimonials, photos/logos, review links pending; portfolio demo URLs unknown (buttons appear only when provided).
+- Real testimonials, photos/logos, review links pending; user will manually convert each anonymized sample card into a real review; portfolio demo URLs unknown (buttons appear only when provided).
 - Calendly URL, phone number, social links, privacy/terms content not yet supplied; needed before sharing the live link.
 - Gmail is interim; may move to a professional address (e.g. hello@…) once domain email exists.
 - CRM/webhook destination beyond current server intake unspecified; Voiceflow/Airtable integrations anticipated but unconnected.
