@@ -103,30 +103,30 @@ const services: Array<{
   {
     eyebrow: '01 / Digital presence',
     title: 'Custom Website Development',
-    description: 'Professional, mobile-first websites designed to establish credibility and turn attention into action.',
+    description: 'Professional, mobile-first websites designed to establish credibility and turn attention into action. Managed for $399 setup + $79/month, or $750 one time if you prefer to own it.',
     icon: Code2,
-    features: ['Custom design', 'Search engine optimization', 'Mobile responsiveness', 'Online booking integration', 'Lead capture forms'],
+    features: ['Custom branded design, up to five pages', 'Mobile optimization & basic SEO', 'Contact forms, Google Maps & analytics', 'Domain connection — you own your domain', 'Seco-built booking from $499 + $49/month'],
   },
   {
     eyebrow: '02 / Always-on support',
     title: 'AI Chatbot Development',
-    description: 'Intelligent virtual assistants that answer questions, qualify leads, and support customers around the clock.',
+    description: 'Intelligent virtual assistants that answer questions, qualify leads, and support customers around the clock. $349 setup + $99/month.',
     icon: Bot,
-    features: ['Answer customer questions', 'Qualify potential leads', 'Capture contact information', 'Assist with appointment scheduling', 'Business-specific information'],
+    features: ['Business-specific answers', 'Lead capture on a compatible website', 'Works with your existing website', 'Around-the-clock availability', 'Guides visitors to the next step'],
   },
   {
     eyebrow: '03 / Less manual work',
     title: 'Business Automation',
     description: 'Connect the systems behind your business so opportunities move forward without constant manual effort.',
     icon: Zap,
-    features: ['Automated customer follow-ups', 'CRM integration', 'Lead management', 'Appointment workflows', 'Administrative automation'],
+    features: ['AI phone receptionist — $349 + $119/month', '24/7 inbound answering & call forwarding', 'Call transcripts & summaries where enabled', 'Automated review requests from $149 + $29/month', 'Messaging fees billed separately'],
   },
   {
     eyebrow: '04 / Long-term care',
     title: 'Website Hosting & Management',
     description: 'Ongoing technical support and thoughtful improvements, so your digital presence keeps earning its keep.',
     icon: ShieldCheck,
-    features: ['Website hosting', 'Content updates', 'Technical maintenance', 'Performance monitoring', 'Ongoing optimization'],
+    features: ['Hosting only — $99 onboarding + $29/month', 'Hosting & maintenance from $149 + $59/month', 'Subject to site compatibility', 'Content updates & technical maintenance', 'Performance monitoring & optimization'],
   },
 ];
 
@@ -171,7 +171,7 @@ const demos: Array<{
 const faqs = [
   {
     question: 'How much does a custom website cost?',
-    answer: 'Every business has a different starting point, so proposals are customized around your goals, pages, integrations, and ongoing support needs. A consultation is the best way to scope the right solution without forcing you into a package that does not fit.',
+    answer: 'Pricing is modular — choose a website, chatbot, phone receptionist, or add-ons independently. A managed website is $399 setup + $79/month, including hosting, maintenance, and 30 minutes of routine edits each month. Prefer to own it? A one-time $750 build includes your website source code, and you arrange hosting.',
   },
   {
     question: 'How long does development take?',
@@ -190,12 +190,24 @@ const faqs = [
     answer: 'We train the experience around your business information, services, policies, and preferred tone. It can answer common questions, collect lead details, and guide visitors to the right next step while making it clear when a human should take over.',
   },
   {
-    question: 'Can a chatbot integrate with my existing booking system?',
-    answer: 'In many cases, yes. We review your current tools and can connect the chatbot to a booking link, form, or workflow where the platform supports it.',
+    question: 'Can you build booking into my website?',
+    answer: 'Yes. Seco can build booking directly into your website or app from $499 setup + $49/month. If you already have a booking page you like, we can simply link to it — no connection to outside calendars is required.',
+  },
+  {
+    question: 'What is the AI phone receptionist?',
+    answer: 'An AI receptionist answers inbound calls 24/7, captures leads, and forwards calls, with transcripts and summaries where enabled. It is $349 setup + $119/month, and pairs with the website chatbot at $449 setup + $149/month when both share the same knowledge base.',
+  },
+  {
+    question: 'Can you help me collect more reviews?',
+    answer: 'Yes. Automated review requests start at $149 setup + $29/month, with messaging fees billed separately. A basic review link is already included in new website or chatbot builds.',
+  },
+  {
+    question: 'Are there usage limits on the AI services?',
+    answer: 'AI usage allowances are specified in your quote. Your proposal lays out exactly what is included for each service so there are no surprises later.',
   },
   {
     question: 'Do you offer ongoing maintenance?',
-    answer: 'Yes. Hosting, updates, maintenance, performance monitoring, and ongoing optimization can be included so your site remains a cared-for part of the business.',
+    answer: 'Yes. Hosting only is $99 onboarding + $29/month. Hosting and maintenance — updates, performance monitoring, and ongoing optimization — start at $149 onboarding + $59/month, subject to site compatibility.',
   },
   {
     question: 'Do I need technical experience?',
@@ -275,7 +287,7 @@ function App() {
     if (!cleanInput) return;
 
     const reply = cleanInput.toLowerCase().includes('price')
-      ? 'Projects are scoped around your goals. The best next step is a complimentary consultation so we can understand what will create the most value.'
+      ? 'Our pricing is modular — you can choose a website, chatbot, phone receptionist, or add-ons independently. The best next step is a complimentary consultation so we can put exact numbers in your quote.'
       : cleanInput.toLowerCase().includes('book') || cleanInput.toLowerCase().includes('appointment')
         ? 'I can help with that. Share a few details in the consultation form and we’ll create a clear next step for your business.'
         : 'That is exactly the kind of question we design around. Tell us a little about your business and we’ll point you toward the right solution.';
