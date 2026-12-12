@@ -74,12 +74,12 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 'ai-chatbot',
-    quote: 'The assistant answers routine questions before they ever reach our front desk. Patients get instant help with directions, insurance basics, and scheduling, while our staff focuses on the people in front of them.',
-    name: 'Sarah N.',
+    quote: 'I built DTOX’s AI receptionist through Seco because I needed a way to handle calls while I’m with patients or out on a mobile visit. I wanted it to answer common questions about our services, capture the caller’s information, and forward calls when someone needs to speak with us. The biggest thing for me was making sure it actually reflected how we run DTOX and gave callers a clear next step.',
+    name: 'Daniel G.',
     industry: 'Healthcare & wellness',
-    service: 'AI chatbot development',
-    initials: 'SN',
-    isSample: true,
+    service: 'AI receptionist',
+    initials: 'DG',
+    isSample: false,
   },
   {
     id: 'system-integration',
