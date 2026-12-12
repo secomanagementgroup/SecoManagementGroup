@@ -45,13 +45,13 @@
 - Plan includes `robots.txt`, sitemap (with final URL), Google Search Console submission; QR codes only after permanent URL confirmed.
 - No fixed pricing/timelines; proposals are custom. Calendly, phone/social links, legal pages remain placeholders.
 
-### Email notifications — in progress (user confirmed)
+### Email notifications — implemented and verified
 
-- Destination: secomanagementgroup@gmail.com, single recipient; this Gmail is also the public contact email on the page (contact section + footer), replacing the prior placeholder.
-- Plan: extend server-side form handler to email lead details (name, business, email, phone, service, challenge, message) after each successful inquiry; DB save first, email best-effort — email failure never loses a lead. Subject identifies sender at a glance (e.g. "New inquiry — Name, Business").
-- Provider: Resend free tier (~100 emails/day, no domain verification needed since recipient = sender Gmail). Brevo noted as alternative.
-- User supplied a Resend API key by pasting it in chat; it must be stored only as a server-side secret on the intake handler — never in frontend code, repo files, or memory. Spam protections (hidden field + server validation) also gate emails.
-- Pending: implement handler + Gmail swap, redeploy, verify test submission reaches Gmail, form success + DB save still work, build + lint pass.
+- Every inquiry emails secomanagementgroup@gmail.com (also the public contact email in contact section + footer) with name, business, email, phone, website, service, challenge, message; subject "New inquiry — Name, Business"; Reply goes directly to inquirer.
+- DB save first, email best-effort — email failure never loses a lead. Hidden-field + server spam validation gates emails.
+- Resend free tier; API key stored only as a server-side secret on the intake handler — never frontend, repo, or memory. Deployment verified end-to-end with a test submission; build + lint pass.
+- Limitation: until a custom domain is verified with Resend, sender shows "onboarding@resend.dev"; replies still reach the inquirer. Brevo noted as alternative provider.
+- User asked to check Gmail (incl. spam) and mark "not spam" if needed.
 - Fallback if email skipped: dashboard summaries instead of instant emails.
 
 ## Open questions & assumptions
@@ -61,4 +61,5 @@
 - Calendly URL, phone number, social links, privacy/terms content not yet supplied; must be filled before sharing the live link with prospects.
 - Gmail is interim; user may move to a professional address (e.g. hello@…) once domain email exists.
 - CRM/webhook destination beyond current server intake unspecified; Voiceflow/Airtable integrations anticipated but unconnected.
+- Pending cleanup: delete automated "Website Test / Test Business" lead row from `consultation_leads` (user not yet confirmed).
 - Assumption: search indexing will lag behind the shareable link/QR availability.
