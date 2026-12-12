@@ -29,7 +29,8 @@
 - Presentation: gold five-star ratings, 25–50 word testimonial, industry, service, navy initials avatar; business name omitted for anonymity.
 - Genuine reviews on record:
   - Daniel G. — Healthcare & wellness, "AI receptionist": DTOX's AI receptionist (call handling during patient/mobile visits, FAQ answering, caller info capture, call forwarding).
-  - Georgia — Restaurant & hospitality, "Online ordering website" (label pending user confirmation vs. "Custom website development"): Common Grounds ordering site syncing with Square (menu updates in Square propagate automatically; cart-based browsing; easy seasonal drink rotation).
+  - Georgia — Restaurant & hospitality, service label resolved as **"Custom website development"** (user confirmed this fits site advertising better than "Online ordering website"): Common Grounds ordering site syncing with Square (menu updates in Square propagate automatically; cart-based browsing; easy seasonal drink rotation).
+- Pending change: add Georgia's review (genuine/flagged) alongside Daniel's; keep carousel design and safeguards unchanged.
 
 ### Mobile optimization — planned
 
@@ -63,7 +64,6 @@
 ## Open questions & assumptions
 
 - Awaiting: GitHub username/organization, repository URL/name, github.io vs. custom domain.
-- Pending user confirmation: Georgia's service label ("Online ordering website" vs. "Custom website development").
 - Portfolio demo URLs unknown (buttons appear only when provided).
 - Calendly URL, phone number, social links, privacy/terms content not yet supplied; needed before sharing the live link.
 - Gmail is interim; may move to a professional address (e.g. hello@…) once domain email exists.
