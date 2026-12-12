@@ -44,14 +44,14 @@
 - Plan includes `robots.txt`, sitemap (with final URL), Google Search Console submission; QR codes only after permanent URL confirmed.
 - No fixed pricing/timelines; proposals are custom. Calendly, phone/social links, legal pages remain placeholders.
 
-### Email notifications — status: NOT fully armed (as of latest check)
+### Email notifications — status: WORKING (verified end to end)
 
-- Every inquiry should email secomanagementgroup@gmail.com (also the public contact email in contact section + footer) with full inquiry details; subject "New inquiry — Name, Business"; Reply goes directly to inquirer. DB save first, email best-effort — email failure never loses a lead. Hidden-field + server spam validation gates emails.
-- **Current issue**: the deployed form handler's private settings only show built-in Supabase entries — the Resend key and `NOTIFICATION_EMAIL` are not registered on the deployed handler; they live only in the project's local environment settings. Resend sent-log shows zero emails, so the test submission's email silently skipped (the lead itself saved correctly).
-- Agreed fix plan: (1) redeploy/re-sync the form handler so local env secrets register server-side, then re-verify the secret list; (2) end-to-end retest — lead saves + email appears in Resend log and Gmail; (3) manual fallback only if needed: user adds `RESEND_API_KEY` and `NOTIFICATION_EMAIL` via Supabase dashboard → Edge Functions → Secrets with click-by-click guidance; (4) with user's OK, delete the two "Website Test / Test Business" lead rows.
+- Every inquiry emails secomanagementgroup@gmail.com (also the public contact email in contact section + footer) with full inquiry details; subject "New inquiry — Name, Business"; Reply goes directly to inquirer. DB save first, email best-effort — email failure never loses a lead. Hidden-field + server spam validation gates emails.
+- Handler redeploy synced the server-side secrets (Resend key, notification address); both now appear in the deployed handler's registered secrets. Test submission confirmed: lead saved + email delivered to Gmail with correct subject and Reply-To.
+- User asked to check Gmail (incl. spam) and mark "not spam" so future notifications land in inbox.
 - Resend API key stored only as a server-side secret on the intake handler — never frontend, repo, or memory.
 - Limitation: until a custom domain is verified with Resend, sender shows "onboarding@resend.dev"; replies still reach the inquirer. Brevo noted as alternative provider.
-- User asked to check Gmail (incl. spam) and mark "not spam" if needed. Fallback if email skipped: dashboard summaries instead of instant emails.
+- Fallback if email ever skips: dashboard summaries instead of instant emails.
 
 ## Open questions & assumptions
 
@@ -60,5 +60,5 @@
 - Calendly URL, phone number, social links, privacy/terms content not yet supplied; must be filled before sharing the live link with prospects.
 - Gmail is interim; user may move to a professional address (e.g. hello@…) once domain email exists.
 - CRM/webhook destination beyond current server intake unspecified; Voiceflow/Airtable integrations anticipated but unconnected.
-- Pending cleanup: delete automated "Website Test / Test Business" lead rows from `consultation_leads` (user not yet confirmed deletion; awaiting email-fix retest).
+- Pending cleanup (awaiting user confirmation): delete three automated test lead rows from `consultation_leads` — two "Website Test" rows and one "Email Verification Test" (Test Business) — preserving the genuine inquiry.
 - Assumption: search indexing will lag behind the shareable link/QR availability.
