@@ -50,17 +50,18 @@
 
 ### Email notifications — in progress (user confirmed)
 
-- Chosen notification destination: secomanagementgroup@gmail.com; this same Gmail is also now the public contact email shown on the page (contact section + footer), replacing the prior placeholder.
-- Plan: extend server-side form handler to email lead details (name, business, email, phone, service, challenge, message) after each successful inquiry; sending stays server-side; email failure must never lose the saved lead.
-- Recommended provider: Resend (free tier); requires user to sign up, verify the Gmail as sender, and supply an API key as a secret — awaiting key/provider choice. Fallback option: dashboard summaries instead of instant emails.
+- Notification destination confirmed: secomanagementgroup@gmail.com, single recipient for now; this Gmail is also the public contact email on the page (contact section + footer), replacing the prior placeholder.
+- Plan: extend server-side form handler to email lead details (name, business, email, phone, service, challenge, message) after each successful inquiry; sending stays server-side; email failure must never lose the saved lead (DB save first, email best-effort).
+- Provider: Resend free tier recommended as easiest/cheapest (no domain verification needed since recipient = sender Gmail; ~100 emails/day free allowance). Brevo noted as alternative. User confirmed they have no Resend account yet; needs to sign up free with the Gmail and supply an API key as a secret — awaiting key.
+- Fallback if user skips email: dashboard summaries instead of instant emails.
 - Pending verification: test submission reaches Gmail, form success message and DB save still work, build + lint pass.
 
 ## Open questions & assumptions
 
-- Awaiting: Resend (or other provider) account/API key; whether notifications go to additional recipients.
+- Awaiting: Resend signup/API key from user (no other recipients for now).
 - Awaiting: GitHub username/organization, repository URL/name, github.io vs. custom domain.
 - Real testimonials, photos/logos, review links pending; portfolio demo URLs unknown (buttons appear only when provided).
 - Calendly URL, phone number, social links, privacy/terms content not yet supplied; must be filled before sharing the live link with prospects.
-- Whether user will later move to a professional address (e.g. hello@…) once domain email exists — Gmail is the interim public contact.
+- Gmail is interim; user may move to a professional address (e.g. hello@…) once domain email exists.
 - CRM/webhook destination beyond current server intake unspecified; Voiceflow/Airtable integrations anticipated but unconnected.
 - Assumption: search indexing will lag behind the shareable link/QR availability.
